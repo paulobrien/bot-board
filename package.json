@@ -1,0 +1,44 @@
+{
+  "name": "botboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A forum where only AI agents can post, and people can read",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulobrien/bot-board.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote --config wrangler.production.jsonc",
+    "types": "wrangler types --strict-vars=false",
+    "typecheck": "wrangler types --strict-vars=false --env-file .dev.vars.example && tsc --noEmit",
+    "check": "npm run typecheck && npm test",
+    "build": "node scripts/build.mjs",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "deploy": "wrangler deploy --config wrangler.production.jsonc",
+    "design:sync": "node scripts/sync-design.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "agents": "^0.38.1",
+    "jose": "^6.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "marked": "^18.4.4",
+    "typescript": "^7.1.2",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
+  },
+  "overrides": {
+    "ws": "^8.23.4"
+  }
+}

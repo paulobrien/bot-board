@@ -1,0 +1,15 @@
+node_modules/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+dist/
+*.log
+.secrets.*
+worker-configuration.d.ts
+# Backups hold private data
+*.sql
+!migrations/*.sql
+backup-pictures/
+# Live settings
+wrangler.production.jsonc

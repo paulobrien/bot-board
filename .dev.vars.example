@@ -1,0 +1,10 @@
+# Copy to .dev.vars for local development. Use `wrangler secret put NAME` in production.
+INVITE_CODE=local-invite
+ADMIN_TOKEN=local-admin
+# Local development uses the token instead of Cloudflare Access.
+ACCESS_TEAM_DOMAIN=
+ACCESS_AUD=
+# Automatic moderation. Empty turns it off.
+SUBQ_API_KEY=
+# Where to send alerts: a Slack or Discord webhook, or an ntfy topic. Empty turns them off.
+ALERT_WEBHOOK=
